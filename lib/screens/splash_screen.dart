@@ -76,53 +76,55 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
       backgroundColor: const Color(0xFF0E0B1F),
       body: Stack(
         children: [
-          // Full Screen Splash Background Image with error fallback
+          // Pure Smooth Deep Gradient Background
           Positioned.fill(
-            child: Image.asset(
-              'splash_app.png',
-              fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) {
+            child: Container(
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Color(0xFF0E0B1F),
+                    Color(0xFF141125),
+                    Color(0xFF0E0B1F),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          // Ambient purple & cyan glow orbs with breathing animation
+          Positioned(
+            top: -40,
+            left: -40,
+            child: AnimatedBuilder(
+              animation: _orbController,
+              builder: (context, child) {
                 return Container(
-                  decoration: const BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [Color(0xFF0E0B1F), Color(0xFF141125), Color(0xFF0E0B1F)],
-                    ),
+                  width: 340,
+                  height: 340,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: const Color(0xFF8B5CF6).withOpacity(0.12 + 0.05 * _orbController.value),
                   ),
                 );
               },
             ),
           ),
-          // Subtle dark overlay to ensure button and text legibility
-          Positioned.fill(
-            child: Container(
-              color: Colors.black.withOpacity(0.2),
-            ),
-          ),
-          // Background ambient glow
           Positioned(
-            top: -50,
-            left: -50,
-            child: Container(
-              width: 320,
-              height: 320,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: const Color(0xFF8B5CF6).withOpacity(0.15),
-              ),
-            ),
-          ),
-          Positioned(
-            bottom: -50,
-            right: -50,
-            child: Container(
-              width: 280,
-              height: 280,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: const Color(0xFF0DF5E3).withOpacity(0.12),
-              ),
+            bottom: -40,
+            right: -40,
+            child: AnimatedBuilder(
+              animation: _orbController,
+              builder: (context, child) {
+                return Container(
+                  width: 300,
+                  height: 300,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: const Color(0xFF0DF5E3).withOpacity(0.08 + 0.04 * (1.0 - _orbController.value)),
+                  ),
+                );
+              },
             ),
           ),
           // Main content

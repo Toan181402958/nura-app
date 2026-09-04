@@ -50,17 +50,15 @@ dev_dependencies:
 
 flutter_native_splash:
   color: "#0E0B1F"
-  background_image: splash_app.png
+  image: splash_icon_a12.png
   color_dark: "#0E0B1F"
-  background_image_dark: splash_app.png
+  image_dark: splash_icon_a12.png
   android_12:
     image: splash_icon_a12.png
     color: "#0E0B1F"
     image_dark: splash_icon_a12.png
     color_dark: "#0E0B1F"
-  fullscreen: true
-  android_gravity: fill
-  ios_content_mode: scaleAspectFill
+  fullscreen: false
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
