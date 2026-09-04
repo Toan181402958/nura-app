@@ -39,6 +39,7 @@ dependencies:
   audioplayers: ^6.8.1
   flutter_tts: ^4.2.5
   google_mobile_ads: ^5.2.0
+  upgrader: ^13.7.0
 
 dev_dependencies:
   flutter_test:

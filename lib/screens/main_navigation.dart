@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:upgrader/upgrader.dart';
 import 'home_screen.dart';
 import 'sounds_screen.dart';
 import 'sleep_screen.dart';
@@ -75,7 +76,12 @@ class _MainNavigationState extends State<MainNavigation> {
           ProfileScreen(key: ValueKey('profile_$currentLang')),
         ];
 
-        return Scaffold(
+        return UpgradeAlert(
+          dialogStyle: UpgradeDialogStyle.material,
+          upgrader: Upgrader(
+            durationUntilAlertAgain: const Duration(days: 1),
+          ),
+          child: Scaffold(
           backgroundColor: const Color(0xFF0E0B1F),
           body: Stack(
             children: [
@@ -219,9 +225,10 @@ class _MainNavigationState extends State<MainNavigation> {
               ),
             ],
           ),
-        );
-      },
-    );
+        ),
+      );
+    },
+  );
   }
 
   Widget _buildNavItem(int index, IconData icon, String label) {
