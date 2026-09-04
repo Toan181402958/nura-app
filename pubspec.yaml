@@ -40,13 +40,13 @@ dependencies:
   flutter_tts: ^4.2.5
   google_mobile_ads: ^5.2.0
   upgrader: ^13.7.0
+  flutter_native_splash: ^2.4.1
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
 
   flutter_lints: ^6.0.0
-  flutter_native_splash: ^2.4.1
 
 flutter_native_splash:
   color: "#0E0B1F"

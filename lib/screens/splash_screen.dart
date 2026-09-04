@@ -1,4 +1,6 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../services/storage_service.dart';
 import '../localization/localization_service.dart';
@@ -11,8 +13,8 @@ class SplashScreen extends StatefulWidget {
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderStateMixin {
-  late AnimationController _orbController;
+class _SplashScreenState extends State<SplashScreen> {
+  Timer? _taglineTimer;
   int _taglineIndex = 0;
   final List<String> _taglineKeys = [
     'tagline_1',
@@ -23,16 +25,13 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
   @override
   void initState() {
     super.initState();
-    _orbController = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 3),
-    )..repeat();
 
-    final bool hasCompleted = StorageService.instance.hasCompletedOnboarding;
-    if (hasCompleted) {
-      // Returning user: show splash for 1.8s then auto navigate to MainNavigation
-      Future.delayed(const Duration(milliseconds: 1800), () {
-        if (!mounted) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      FlutterNativeSplash.remove();
+
+      final bool hasCompleted = StorageService.instance.hasCompletedOnboarding;
+      if (hasCompleted && mounted) {
+        // Returning user: Navigate smoothly to main app
         Navigator.of(context).pushReplacement(
           PageRouteBuilder(
             pageBuilder: (context, animation, secondaryAnimation) =>
@@ -44,26 +43,32 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                 child: child,
               );
             },
-            transitionDuration: const Duration(milliseconds: 600),
+            transitionDuration: const Duration(milliseconds: 300),
           ),
         );
-      });
-    } else {
-      // Rotate taglines every 4 seconds for new onboarding user
-      Future.doWhile(() async {
-        await Future.delayed(const Duration(seconds: 4));
-        if (!mounted) return false;
+      }
+    });
+
+    final bool isNewUser = !StorageService.instance.hasCompletedOnboarding;
+    if (isNewUser) {
+      _taglineTimer = Timer.periodic(const Duration(seconds: 4), (timer) {
+        if (!mounted) return;
         setState(() {
           _taglineIndex = (_taglineIndex + 1) % _taglineKeys.length;
         });
-        return true;
       });
     }
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    precacheImage(const AssetImage('nura_logo_512x512.png'), context);
+  }
+
+  @override
   void dispose() {
-    _orbController.dispose();
+    _taglineTimer?.cancel();
     super.dispose();
   }
 
@@ -92,39 +97,39 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
               ),
             ),
           ),
-          // Ambient purple & cyan glow orbs with breathing animation
+          // Ambient purple & cyan glow orbs (Static GPU gradients - 0 CPU overhead, silky smooth)
           Positioned(
-            top: -40,
-            left: -40,
-            child: AnimatedBuilder(
-              animation: _orbController,
-              builder: (context, child) {
-                return Container(
-                  width: 340,
-                  height: 340,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: const Color(0xFF8B5CF6).withOpacity(0.12 + 0.05 * _orbController.value),
-                  ),
-                );
-              },
+            top: -60,
+            left: -60,
+            child: Container(
+              width: 360,
+              height: 360,
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: RadialGradient(
+                  colors: [
+                    Color(0x268B5CF6),
+                    Colors.transparent,
+                  ],
+                ),
+              ),
             ),
           ),
           Positioned(
-            bottom: -40,
-            right: -40,
-            child: AnimatedBuilder(
-              animation: _orbController,
-              builder: (context, child) {
-                return Container(
-                  width: 300,
-                  height: 300,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: const Color(0xFF0DF5E3).withOpacity(0.08 + 0.04 * (1.0 - _orbController.value)),
-                  ),
-                );
-              },
+            bottom: -60,
+            right: -60,
+            child: Container(
+              width: 320,
+              height: 320,
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: RadialGradient(
+                  colors: [
+                    Color(0x1F0DF5E3),
+                    Colors.transparent,
+                  ],
+                ),
+              ),
             ),
           ),
           // Main content
@@ -197,7 +202,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                     child: SizedBox(
                       height: 28,
                       child: AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 500),
+                        duration: const Duration(milliseconds: 400),
                         child: Text(
                           currentTagline,
                           key: ValueKey<String>(currentTagline),
@@ -257,7 +262,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                                   child: child,
                                 );
                               },
-                              transitionDuration: const Duration(milliseconds: 600),
+                              transitionDuration: const Duration(milliseconds: 400),
                             ),
                           );
                         }
@@ -292,7 +297,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                     ),
                   ),
                 ] else ...[
-                  // Returning user: Gentle Loading pulse indicator
+                  // Returning user loading indicator
                   const SizedBox(
                     width: 24,
                     height: 24,

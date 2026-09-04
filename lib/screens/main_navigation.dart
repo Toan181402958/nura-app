@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:upgrader/upgrader.dart';
+import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'home_screen.dart';
 import 'sounds_screen.dart';
 import 'sleep_screen.dart';
@@ -26,6 +27,9 @@ class _MainNavigationState extends State<MainNavigation> {
     super.initState();
     MainNavigation.activeTabNotifier.value = 0;
     MainNavigation.activeTabNotifier.addListener(_onTabNotification);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      FlutterNativeSplash.remove();
+    });
   }
 
   @override
