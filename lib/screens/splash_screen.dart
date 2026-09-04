@@ -63,7 +63,7 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    precacheImage(const AssetImage('nura_logo_512x512.png'), context);
+    precacheImage(const AssetImage('splash_icon_a12.png'), context);
   }
 
   @override
@@ -153,7 +153,7 @@ class _SplashScreenState extends State<SplashScreen> {
                   ),
                   child: ClipOval(
                     child: Image.asset(
-                      'nura_logo_512x512.png',
+                      'splash_icon_a12.png',
                       fit: BoxFit.cover,
                       errorBuilder: (context, error, stackTrace) {
                         return Container(
