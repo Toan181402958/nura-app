@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NURA — High Fidelity Meditation & Sleep Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Controls for preview mode -->
+  <div class="preview-header">
+    <div class="logo">
+      <span class="sparkle">✨</span> <strong>NURA Prototype</strong>
+    </div>
+    <div class="device-switch">
+      <button class="active" id="btnPhoneView" onclick="setDevice('iphone')">📱 Phone View</button>
+      <button id="btnFullView" onclick="setDevice('full')">🖥️ Full Screen View</button>
+    </div>
+    <div class="ad-trigger-info">
+      <span>🔒 100% Offline Local DB (No Account Needed)</span>
+    </div>
+  </div>
+
+  <!-- Mobile Frame Container -->
+  <div class="mobile-wrapper iphone-mode" id="mobileWrapper">
+    <div class="phone-frame">
+      <!-- Status bar -->
+      <div class="status-bar">
+        <span class="time" id="currentTime">09:41</span>
+        <div class="notch">
+          <div class="notch-camera"></div>
+        </div>
+        <div class="status-icons">
+          <span>5G</span>
+          <span>📶</span>
+          <span>🔋</span>
+        </div>
+      </div>
+
+      <!-- App Content Area -->
+      <div class="app-viewport">
+
+        <!-- SCREEN 0: SPLASH -->
+        <div class="screen active" id="screen-splash">
+          <div class="splash-bg-glow"></div>
+          <div class="splash-content">
+            <div class="glowing-orb">
+              <div class="inner-core"></div>
+              <div class="pulse-ring ring-1"></div>
+              <div class="pulse-ring ring-2"></div>
+            </div>
+            <h1 class="brand-title">NURA</h1>
+            <p class="brand-tagline">Find your inner peace & clarity</p>
+            
+            <div class="splash-carousel">
+              <span class="carousel-dot active"></span>
+              <span class="carousel-dot"></span>
+              <span class="carousel-dot"></span>
+            </div>
+
+            <button class="btn-primary" onclick="navigateTo('screen-home')">
+              <span>Begin Your Journey</span>
+              <span>➔</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SCREEN 1: HOME -->
+        <div class="screen" id="screen-home">
+          <div class="screen-header">
+            <div class="user-greeting">
+              <span class="greeting-subtitle">Welcome Back 👋</span>
+              <h2 class="user-name">Mindful Traveler</h2>
+            </div>
+            <div class="header-right">
+              <button class="bell-btn" onclick="alert('No new notifications')">🔔</button>
+              <div class="user-avatar" onclick="navigateTo('screen-profile')">
+                <span>🧘</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Daily Quote Widget -->
+          <div class="daily-quote-card glass-card">
+            <span class="quote-badge">DAILY INSPIRATION</span>
+            <p class="quote-text">"Peace comes from within. Do not seek it without."</p>
+            <p class="quote-author">— Buddha</p>
+          </div>
+
+          <!-- Daily Goal Progress -->
+          <div class="goal-widget glass-card">
+            <div class="goal-left">
+              <h4>Daily Meditation Goal</h4>
+              <p>Saved automatically on device</p>
+            </div>
+            <div class="goal-ring-mini"></div>
+          </div>
+
+          <!-- Breathing Technique Hero Card -->
+          <div class="breathing-card glass-card">
+            <div class="card-tag">4-7-8 BREATHING TECHNIQUE</div>
+            <h3>Calm & Focus</h3>
+            <p>Inhale 4s · Hold 7s · Exhale 8s</p>
+            <div class="breath-visual" onclick="startSession('4-7-8 Deep Breathing', 5)">
+              <div class="breath-ring"></div>
+              <div class="breath-text" id="homeBreathText">Breathe</div>
+            </div>
+            <button class="btn-secondary" onclick="startSession('4-7-8 Deep Breathing', 5)">Start 5-Min Reset</button>
+          </div>
+
+          <div class="section-title">
+            <h3>Quick Sessions</h3>
+            <span class="see-all" onclick="navigateTo('screen-sounds')">Browse All</span>
+          </div>
+
+          <div class="quick-scroll">
+            <div class="quick-card glass-card interactive" onclick="startSession('Quick 5m Calm', 5)">
+              <span class="card-icon">⚡</span>
+              <h4>Quick 5m</h4>
+              <p>Instant relief</p>
+            </div>
+            <div class="quick-card glass-card interactive" onclick="navigateTo('screen-sleep')">
+              <span class="card-icon">🌙</span>
+              <h4>Deep Sleep</h4>
+              <p>Sleep Stories</p>
+            </div>
+            <div class="quick-card glass-card interactive" onclick="startSession('Focus Flow', 25)">
+              <span class="card-icon">🎯</span>
+              <h4>Focus Flow</h4>
+              <p>Binaural Beats</p>
+            </div>
+          </div>
+
+          <div class="streak-banner glass-card">
+            <span class="streak-icon">🔥</span>
+            <div class="streak-info">
+              <h4>No Login Required!</h4>
+              <p>All your progress & settings are saved securely on your device.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SCREEN 2: SOUND LIBRARY -->
+        <div class="screen" id="screen-sounds">
+          <div class="screen-header">
+            <div>
+              <h2>Sound Library</h2>
+              <p style="font-size: 12px; color: var(--text-sub);">Mix ambient sounds & relaxing music</p>
+            </div>
+            <button class="pill active" onclick="toggleMixerDrawer()">🎛️ Mixer</button>
+          </div>
+
+          <div class="search-bar glass-card">
+            <span>🔍</span>
+            <input type="text" placeholder="Search rain, ocean, white noise, bowls..." oninput="filterSounds(this.value)">
+          </div>
+
+          <div class="category-pills">
+            <button class="pill active" onclick="filterCategory('all', this)">All</button>
+            <button class="pill" onclick="filterCategory('nature', this)">🌿 Nature</button>
+            <button class="pill" onclick="filterCategory('rain', this)">🌧️ Rain</button>
+            <button class="pill" onclick="filterCategory('noise', this)">🔊 Noise</button>
+            <button class="pill" onclick="filterCategory('music', this)">🎵 Music</button>
+          </div>
+
+          <div class="sounds-grid" id="soundsGrid">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+
+        <!-- SCREEN 3: SLEEP SANCTUARY -->
+        <div class="screen" id="screen-sleep">
+          <div class="screen-header">
+            <div>
+              <h2>Sleep Sanctuary 🌙</h2>
+              <p style="font-size: 12px; color: var(--text-sub);">Sleep Stories, Body Scan & Night Ambience</p>
+            </div>
+            <button class="pill" style="background: rgba(139, 92, 246, 0.2); color: #C4B5FD;" onclick="showSleepTimerModal()">⏱️ Timer: 30m</button>
+          </div>
+
+          <!-- Featured Sleep Story Hero -->
+          <div class="sleep-hero-card glass-card" onclick="playSleepStory('Night Train to Aurora', true)">
+            <span class="sleep-badge">FEATURED SLEEP STORY 📖</span>
+            <h3>Night Train to Aurora</h3>
+            <p>Narrated by Soft Voice · 35 mins · Soft Rain & Train Rhythm</p>
+            <button class="btn-primary" style="margin-top: 14px;">
+              <span>▶ Play Sleep Story (👑 Premium)</span>
+            </button>
+          </div>
+
+          <!-- Category 1: Sleep Stories -->
+          <div class="section-title">
+            <h3>📖 Sleep Stories (Truyện Ru Ngủ)</h3>
+          </div>
+          <div class="sleep-list">
+            <div class="sleep-item glass-card interactive" onclick="playSleepStory('Rainy Cabin in Vermont', false)">
+              <div class="sleep-item-left">
+                <span class="sleep-item-icon">🏡</span>
+                <div>
+                  <h4>Rainy Cabin in Vermont</h4>
+                  <p>Cozy fireplace & rainfall · 25 min</p>
+                </div>
+              </div>
+              <span class="play-mini-btn">▶</span>
+            </div>
+
+            <div class="sleep-item glass-card interactive" onclick="playSleepStory('Voyage Across Starlight', true)">
+              <div class="sleep-item-left">
+                <span class="sleep-item-icon">🌌</span>
+                <div>
+                  <h4>Voyage Across Starlight <span class="crown-inline">👑</span></h4>
+                  <p>Galactic Journey · 40 min</p>
+                </div>
+              </div>
+              <span class="play-mini-btn">▶</span>
+            </div>
+          </div>
+
+          <!-- Category 2: Sleep Meditations & Body Scans -->
+          <div class="section-title" style="margin-top: 15px;">
+            <h3>🧘 Sleep Meditations (Thiền Ngủ)</h3>
+          </div>
+          <div class="sleep-list">
+            <div class="sleep-item glass-card interactive" onclick="playSleepStory('Deep Body Scan for Sleep', false)">
+              <div class="sleep-item-left">
+                <span class="sleep-item-icon">🛏️</span>
+                <div>
+                  <h4>Deep Body Scan for Sleep</h4>
+                  <p>Progressive muscle relaxation · 15 min</p>
+                </div>
+              </div>
+              <span class="play-mini-btn">▶</span>
+            </div>
+
+            <div class="sleep-item glass-card interactive" onclick="playSleepStory('4-7-8 Night Breathwork', false)">
+              <div class="sleep-item-left">
+                <span class="sleep-item-icon">💨</span>
+                <div>
+                  <h4>4-7-8 Night Breathwork</h4>
+                  <p>Calm nervous system · 10 min</p>
+                </div>
+              </div>
+              <span class="play-mini-btn">▶</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SCREEN 4: TIMER SESSION -->
+        <div class="screen" id="screen-timer">
+          <div class="timer-header">
+            <button class="icon-btn" onclick="endSessionEarly()">✕</button>
+            <span class="session-name-display" id="activeSessionName">Morning Calm</span>
+            <span class="streak-tag">🔥 Active Session</span>
+          </div>
+
+          <div class="timer-main">
+            <div class="glowing-timer-ring">
+              <svg class="timer-svg" viewBox="0 0 200 200">
+                <circle cx="100" cy="100" r="90" class="circle-bg"></circle>
+                <circle cx="100" cy="100" r="90" class="circle-progress" id="timerProgress"></circle>
+              </svg>
+              <div class="timer-digits" id="timerDisplay">05:00</div>
+              <div class="breathing-guide" id="breathInstruction">Inhale slowly...</div>
+            </div>
+
+            <div class="waveform-anim">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+
+            <div class="timer-controls">
+              <button class="control-btn" onclick="addTimerMinutes(-1)">-1m</button>
+              <button class="play-btn" id="playPauseBtn" onclick="toggleTimer()">⏸</button>
+              <button class="control-btn" onclick="addTimerMinutes(1)">+1m</button>
+            </div>
+
+            <div class="timer-sound-selector" onclick="navigateTo('screen-sounds')">
+              <span>🔊 Background Sound: Ambient Waves</span>
+              <span>✏️ Change</span>
+            </div>
+
+            <button class="btn-text-danger" onclick="endSessionEarly()">End Session</button>
+          </div>
+        </div>
+
+        <!-- SCREEN 5: PROFILE & ACHIEVEMENTS (LOCAL DB PERSISTENT) -->
+        <div class="screen" id="screen-profile">
+          <div class="profile-header">
+            <div class="profile-avatar" onclick="editUserNamePrompt()">🧘</div>
+            <h3 id="profileUserName" style="cursor: pointer;" onclick="editUserNamePrompt()">Mindful Traveler ✏️</h3>
+            <p style="font-size: 11px; color: var(--primary-mint); font-weight: 700;">🔒 On-Device Private Data (No Account)</p>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-card glass-card">
+              <span class="stat-val" id="profileTotalMins">0</span>
+              <span class="stat-lbl">Total Mins</span>
+            </div>
+            <div class="stat-card glass-card">
+              <span class="stat-val" id="profileTotalSessions">0</span>
+              <span class="stat-lbl">Sessions</span>
+            </div>
+            <div class="stat-card glass-card">
+              <span class="stat-val" id="profileStreakDays">1 🔥</span>
+              <span class="stat-lbl">Day Streak</span>
+            </div>
+          </div>
+
+          <div class="section-title">
+            <h3>Badges & Achievements</h3>
+          </div>
+          <div class="badges-grid">
+            <div class="badge-item">
+              <span class="badge-icon">🌱</span>
+              <div class="badge-name">First Step</div>
+              <div class="badge-desc">1st meditation</div>
+            </div>
+            <div class="badge-item">
+              <span class="badge-icon">🔥</span>
+              <div class="badge-name">7-Day Zen</div>
+              <div class="badge-desc">7 days streak</div>
+            </div>
+            <div class="badge-item">
+              <span class="badge-icon">🌙</span>
+              <div class="badge-name">Night Owl</div>
+              <div class="badge-desc">5 sleep sessions</div>
+            </div>
+          </div>
+
+          <div class="section-title" style="margin-top: 20px;">
+            <h3>Mood Check-in</h3>
+          </div>
+          <div class="mood-selector glass-card">
+            <p style="font-size: 13px; color: var(--text-sub);">How are you feeling right now?</p>
+            <div class="mood-options">
+              <span onclick="logMood('😌 Peaceful')">😌</span>
+              <span onclick="logMood('😊 Happy')">😊</span>
+              <span onclick="logMood('😐 Neutral')">😐</span>
+              <span onclick="logMood('😔 Stressed')">😔</span>
+              <span onclick="logMood('😴 Exhausted')">😴</span>
+            </div>
+            <p class="mood-status" id="moodStatusText">Tap an emoji to check in today</p>
+          </div>
+        </div>
+
+      </div> <!-- /app-viewport -->
+
+      <!-- SOUND MIXER DRAWER OVERLAY -->
+      <div class="mixer-drawer-backdrop" id="mixerBackdrop" onclick="toggleMixerDrawer()"></div>
+      <div class="mixer-drawer" id="mixerDrawer">
+        <div class="drawer-header">
+          <h3>🎛️ Sound Layer Mixer</h3>
+          <span class="close-ad-btn" onclick="toggleMixerDrawer()">✕</span>
+        </div>
+        <div class="mixer-track">
+          <span>🌧️ Rain</span>
+          <input type="range" min="0" max="100" value="80" oninput="adjustVolume('rain', this.value)">
+          <span style="font-size: 11px;">80%</span>
+        </div>
+        <div class="mixer-track">
+          <span>🌊 Ocean</span>
+          <input type="range" min="0" max="100" value="50" oninput="adjustVolume('ocean', this.value)">
+          <span style="font-size: 11px;">50%</span>
+        </div>
+        <div class="mixer-track">
+          <span>🔥 Fireplace</span>
+          <input type="range" min="0" max="100" value="0" oninput="adjustVolume('fire', this.value)">
+          <span style="font-size: 11px;">Muted</span>
+        </div>
+        <button class="btn-primary" style="margin-top: 15px;" onclick="toggleMixerDrawer()">Apply & Close Mixer</button>
+      </div>
+
+      <!-- Simulated AdMob Banner (Fixed at bottom) -->
+      <div class="admob-banner" id="admobBanner">
+        <div class="ad-tag">ADMOB BANNER AD</div>
+        <div class="ad-content">
+          <span>🌿 Organic Chamomile Tea — 20% Off Relaxation Pack</span>
+          <button class="ad-btn" onclick="alert('Simulated Banner Ad Clicked!')">Shop Now</button>
+        </div>
+      </div>
+
+      <!-- Navigation Bar -->
+      <div class="bottom-nav" id="bottomNav">
+        <button class="nav-item active" onclick="navigateTo('screen-home')" id="nav-home">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">Home</span>
+        </button>
+        <button class="nav-item" onclick="navigateTo('screen-sounds')" id="nav-sounds">
+          <span class="nav-icon">🔊</span>
+          <span class="nav-label">Sounds</span>
+        </button>
+        <button class="nav-item" onclick="startSession('Quick Meditate', 5)" id="nav-meditate">
+          <span class="nav-icon center-icon">🧘</span>
+          <span class="nav-label">Meditate</span>
+        </button>
+        <button class="nav-item" onclick="navigateTo('screen-sleep')" id="nav-sleep">
+          <span class="nav-icon">🌙</span>
+          <span class="nav-label">Sleep</span>
+        </button>
+        <button class="nav-item" onclick="navigateTo('screen-profile')" id="nav-profile">
+          <span class="nav-icon">👤</span>
+          <span class="nav-label">Profile</span>
+        </button>
+      </div>
+
+    </div> <!-- /phone-frame -->
+  </div> <!-- /mobile-wrapper -->
+
+  <!-- AdMob Modal Simulations -->
+
+  <!-- 1. Rewarded Video Ad Modal -->
+  <div class="ad-modal" id="rewardedAdModal">
+    <div class="ad-modal-content">
+      <div class="ad-badge">ADMOB REWARDED VIDEO AD</div>
+      <h3 id="rewardedTitle">Unlock Premium Content</h3>
+      <p style="font-size: 13px; color: var(--text-sub); margin-top: 6px;">Watch a short 5-second video ad to unlock <strong id="lockedSoundName" style="color: var(--primary-mint);">Sleep Story Premium</strong> for this session.</p>
+      <div class="video-placeholder">
+        <div class="video-countdown" id="videoCountdown">5</div>
+        <p style="font-size: 13px; color: var(--text-sub);">🎬 Simulated Sponsor Video Playing...</p>
+      </div>
+      <button class="btn-primary" id="claimRewardBtn" disabled onclick="claimReward()">Reward Unlocking in 5s...</button>
+    </div>
+  </div>
+
+  <!-- 2. Interstitial Ad Modal -->
+  <div class="ad-modal" id="interstitialAdModal">
+    <div class="ad-modal-content">
+      <div class="ad-badge">ADMOB INTERSTITIAL AD</div>
+      <span class="close-ad-btn" id="closeInterstitialBtn" onclick="closeInterstitial()">✕</span>
+      <h3>Meditation Session Complete! 🧘</h3>
+      <p style="font-size: 13px; color: var(--text-sub); margin-top: 4px;">Sponsored Message</p>
+      <div class="interstitial-box">
+        <h4>✨ Calm Sleep Pillows</h4>
+        <p>Improve your sleep quality by 40% with ergonomic memory foam.</p>
+        <button class="btn-secondary" onclick="alert('Opening Advertiser Website...')">Learn More</button>
+      </div>
+      <p class="ad-hint">Tap X above to close ad & view your updated stats.</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
