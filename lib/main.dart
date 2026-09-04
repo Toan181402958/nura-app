@@ -4,7 +4,6 @@ import 'services/storage_service.dart';
 import 'services/ad_service.dart';
 import 'localization/localization_service.dart';
 import 'screens/splash_screen.dart';
-import 'screens/main_navigation.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -28,8 +27,6 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bool showOnboarding = !StorageService.instance.hasCompletedOnboarding;
-
     return ValueListenableBuilder<String>(
       valueListenable: LocalizationService.instance.currentLanguageNotifier,
       builder: (context, currentLang, child) {
@@ -46,7 +43,7 @@ class MyApp extends StatelessWidget {
             ),
             useMaterial3: true,
           ),
-          home: showOnboarding ? const SplashScreen() : const MainNavigation(),
+          home: const SplashScreen(),
         );
       },
     );
